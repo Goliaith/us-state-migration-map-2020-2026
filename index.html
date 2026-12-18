@@ -201,7 +201,7 @@ function sdec(v,n){return v==null?'—':(v>0?'+':'')+dec(v,n)}
 function pct(v,n){return v==null?'—':dec(v,n==null?1:n)+'%'}
 function moe(m){return m==null?'':' <span class="m">&plusmn;'+fmt(m)+'</span>'}
 function cls(v){return v==null?'':(v>=0?'pos':'neg')}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&amp;quot;'}[c]})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
 /* ---------- metrics & colors ---------- */
 var METRICS=[
