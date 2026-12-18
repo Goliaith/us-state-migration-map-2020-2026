@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>U.S. State Population & Migration Map (2020–2026)</title>
+<title>U.S. State Population &amp; Migration Map (2020–2026)</title>
 <style>
 :root{--bg:#0f172a;--panel:#162033;--card:#1b2740;--line:#2a3a57;--tx:#e6edf7;--mut:#94a3b8;--acc:#38bdf8;--in:#2dd4bf;--out:#fb7185;--sel:#fbbf24;--mapbg:#0b1220;--stroke:#0b1220;--na:#3b4558;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx)}
@@ -156,7 +156,7 @@ aside section.blk{margin-top:4px!important}
 
 </style></head>
 <body>
-<header><h1>U.S. State Population & Migration Map (2020–2026)</h1>
+<header><h1>U.S. State Population &amp; Migration Map (2020–2026)</h1>
 <p>Census PEP Vintage 2026 (2020–2026) &middot; ACS 2025 Demographics &middot; ACS 2024 State Flows &middot; 2024 EAVS &middot; 50 states + DC</p></header>
 <main>
 <div>
@@ -177,7 +177,7 @@ aside section.blk{margin-top:4px!important}
 <aside id="panel"></aside>
 </main>
 <div id="tip" role="status"></div>
-<footer><details><summary>Methodology, sources & caveats</summary>
+<footer><details><summary>Methodology, sources &amp; caveats</summary>
 <p><b>Migration trends 2020&ndash;2026.</b> The map adds Census PEP Vintage 2026 components for every period from April 1, 2020 to July 1, 2026. In NST-EST2026-ALLDATA the *2020 columns cover the 3-month stub April 1&ndash;June 30, 2020, and the *2021&ndash;*2026 columns cover the six full 12-month periods July 1 to June 30. <i>Recent (2024&ndash;26)</i> = 2025 + 2026 columns (July 1, 2024&ndash;July 1, 2026). <i>Cumulative (2020&ndash;26)</i> = 2020&ndash;2026 columns (April 1, 2020&ndash;July 1, 2026, the official post-2020 cumulative window); the six-full-year sum (July 2020&ndash;July 2026) is saved in state_migration_2020_2026_timeseries.csv. Rates are window totals per 1,000 of the population at the start of the window (July 1, 2024 for recent; April 1, 2020 estimates base for cumulative) and are not annualized. Every vintage revises the whole series, so earlier-vintage values for 2020&ndash;2025 may differ.</p>
 <p><b>Population and components of change (2025&ndash;2026).</b> U.S. Census Bureau Population Estimates Program, Vintage 2026 (released Dec 17, 2026), file NST-EST2026-ALLDATA. Resident population July 1, 2025 (revised in Vintage 2026) and July 1, 2026. Components cover July 1, 2025&ndash;June 30, 2026. Net domestic migration is the net result of moves between states (and DC); it does not identify origin&ndash;destination pairs. Net international migration includes moves to and from abroad and between the U.S. and Puerto Rico, of U.S.-born and foreign-born people. Component rates are per 1,000 of the average of the July 1, 2025 and July 1, 2026 populations. Population change = natural increase + net migration + a small residual. <a href="https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html">census.gov PEP state totals</a>.</p>
 <p><b>State-to-state flows.</b> ACS 2024 1-year state-to-state migration flows (latest available; 2025 expected around Jan 2027). Movers age 1+ whose residence one year before the ACS interview was in a different state (or DC). This is a survey estimate for a different reference period than PEP components, so ACS net interstate migration and PEP net domestic migration are not expected to match. &plusmn; values are published 90% margins of error; the net MOE is derived as &radic;(MOE<sub>in</sub>&sup2; + MOE<sub>out</sub>&sup2;), ignoring covariance. Partner lists omit suppressed (&ldquo;N&rdquo;) pairs rather than treating them as zero. <a href="https://www.census.gov/data/tables/time-series/demo/geographic-mobility/state-to-state-migration.html">Census state-to-state tables</a>.</p>
@@ -201,7 +201,7 @@ function sdec(v,n){return v==null?'—':(v>0?'+':'')+dec(v,n)}
 function pct(v,n){return v==null?'—':dec(v,n==null?1:n)+'%'}
 function moe(m){return m==null?'':' <span class="m">&plusmn;'+fmt(m)+'</span>'}
 function cls(v){return v==null?'':(v>=0?'pos':'neg')}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&','<':'<','>':'>','"':'"'}[c]})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'"'}[c]})}
 
 /* ---------- metrics & colors ---------- */
 var METRICS=[
@@ -370,8 +370,8 @@ function wrow(lab,per,v,r){
 function intlPills(s){
  if(s.intlC>200000||s.intlR2<0||s.intl<0){} else return '';
  var p='';
- if(s.intlC>200000)p+='<span class="pill p200" data-pill="200k">>+200k (2020–26)</span>';
- if(s.intlR2<0&&s.intl<0)p+='<span class="pill pneg" data-pill="neg">Neg. 24–26 & 25–26</span>';
+ if(s.intlC>200000)p+='<span class="pill p200" data-pill="200k">&gt;+200k (2020–26)</span>';
+ if(s.intlR2<0&&s.intl<0)p+='<span class="pill pneg" data-pill="neg">Neg. 24–26 &amp; 25–26</span>';
  else if(s.intlR2<0)p+='<span class="pill pneg" data-pill="neg">Neg. 2024–26</span>';
  else if(s.intl<0)p+='<span class="pill pneg" data-pill="neg">Neg. 2025–26</span>';
  return p
@@ -395,7 +395,7 @@ function intlHighlights(fp){
  var negY=fps.filter(function(f){return S[f].intl<0}).sort(function(a,b){return S[a].intl-S[b].intl});
  function chips(list,neg){return list.map(function(f){return '<span class="chip'+(neg?' neg':'')+(f===fp?' on':'')+'" title="'+esc(S[f].n)+'">'+S[f].a+'</span>'}).join(', ')}
  var h='<section class="blk ihl"><h3>U.S. International Migration Highlights<span class="tag">PEP Vintage 2026</span></h3>';
- h+='<div class="ln"><b class="hd">Cumulative 2020–26 > +200k</b> ('+big.length+' states · '+mshort(bigSum).replace('+','')+' of '+mshort(US.intlC)+' U.S.): <span class="chips">'+chips(big,false)+'</span></div>';
+ h+='<div class="ln"><b class="hd">Cumulative 2020–26 &gt; +200k</b> ('+big.length+' states · '+mshort(bigSum).replace('+','')+' of '+mshort(US.intlC)+' U.S.): <span class="chips">'+chips(big,false)+'</span></div>';
  var lead=negY.slice(0,2);
  h+='<div class="ln"><b class="hd">Negative net international:</b> 2020–26: '+negC.length+' states'+(negC.length?' ('+chips(negC,true)+')':'')+
     ' · 2024–26: '+negR.length+' states'+(negR.length?' ('+chips(negR,true)+')':'')+'</div>';
@@ -410,7 +410,7 @@ function renderDetail(fp){
  if(['HI','ME'].indexOf(s.a)>=0)badges+='<span class="badge warn">Partial registration coverage</span>';
  if(fp==='11')badges+='<span class="badge">Federal district</span>';
  var h='<div class="dh"><div><h2>'+esc(s.n)+badges+'</h2><div class="sub">'+s.a+' · FIPS '+fp+' · colored by: '+esc(cur.label)+' = <b>'+(cur.get(s)==null?'n/a':cur.f(cur.get(s)))+'</b></div></div><button id="closeP" title="Reset view (Esc)">✕</button></div>';
- h+='<section class="blk strip"><h3>2026 Population & Natural Increase<span class="tag">Census PEP Vintage 2026</span></h3>'+
+ h+='<section class="blk strip"><h3>2026 Population &amp; Natural Increase<span class="tag">Census PEP Vintage 2026</span></h3>'+
   '<div class="hl3"><div><span class="l">Jul 1, 2026 population</span><span class="n">'+fmt(s.pop26)+'</span></div>'+
   '<div><span class="l">2025–26 change</span><span class="n"><span class="'+cls(s.chg)+'">'+sgn(s.chg)+'</span> <span class="m" style="font-weight:400;color:var(--mut);font-size:11px">('+sdec(s.chgPct,2)+'%)</span></span></div>'+
   '<div><span class="l">2025–26 natural increase</span><span class="n '+cls(s.nat)+'">'+sgn(s.nat)+'</span></div></div></section>';
@@ -419,11 +419,11 @@ function renderDetail(fp){
   migCard('intl','Net International Migration',C_INTL,s.intlR2,s.intlR2r,s.intlC,s.intlCr,s.intlY,s)+
   '</div><div class="dennote">Rates per 1,000: 2024–26 uses Jul 2024 pop; 2020–26 uses Apr 2020 base.</div>';
  h+='<section class="blk"><h3>2024 State-to-State Flows<span class="tag">ACS 2024 1-Yr</span></h3><div class="kv">'+
-  kv('Gross inflows / outflows (other states & DC)',fmt(s['in'])+' <span class="m">±'+fmt(s.inM)+'</span> &nbsp;/&nbsp; '+fmt(s.out)+' <span class="m">±'+fmt(s.outM)+'</span>')+
+  kv('Gross inflows / outflows (other states &amp; DC)',fmt(s['in'])+' <span class="m">±'+fmt(s.inM)+'</span> &nbsp;/&nbsp; '+fmt(s.out)+' <span class="m">±'+fmt(s.outM)+'</span>')+
   kv('Net interstate (inflows − outflows)','<span class="'+cls(s.net)+'">'+sgn(s.net)+'</span>'+moe(s.netM))+'</div>'+
   '<div class="pt">'+partnerCard(fp,'o')+partnerCard(fp,'d')+'</div>'+
   '<div class="src">ACS 2024 1-year, movers age 1+, residence one year earlier; ±90% MOE (net MOE derived). Different period and method from PEP domestic migration.</div></section>';
- h+='<section class="blk"><h3>Demographics & Voter Registration<span class="tag">ACS 2025 1-Yr · 2024 EAVS</span></h3><div class="two"><div>'+
+ h+='<section class="blk"><h3>Demographics &amp; Voter Registration<span class="tag">ACS 2025 1-Yr · 2024 EAVS</span></h3><div class="two"><div>'+
   '<div class="kv">'+
   kv('Median HH income (2025$)','$'+fmt(s.inc)+moe(s.incM))+
   kv('Poverty rate',pct(s.pov)+(s.povM==null?'':' <span class="m">&plusmn;'+dec(s.povM,1)+' pp</span>'))+
@@ -433,7 +433,7 @@ function renderDetail(fp){
   kv('CVAP, 2020–24 ACS 5-yr',fmt(s.cvap)+moe(s.cvapM))+
   kv('Active reg. / CVAP',s.actCvap==null?'<span class="miss">'+esc(statusText(s.regAS))+'</span>':pct(s.actCvap)+(s.regAS==='incomplete_jurisdiction_coverage'?' <span class="badge warn">partial</span>':''))+'</div>'+
   '<div class="note src">EAC 2024 EAVS v2.0. Ratio is descriptive, not an eligibility or turnout rate.</div></div></div>'+
-  '<div style="margin-top:5px;font-size:11px;color:#cbd5e1">Race & ethnicity, 8 groups (ACS 2025 B03002; shares of ACS 2025 population)</div>'+raceHTML(s).replace('<div class="rb">','<div class="rb rb8">')+'</section>';
+  '<div style="margin-top:5px;font-size:11px;color:#cbd5e1">Race &amp; ethnicity, 8 groups (ACS 2025 B03002; shares of ACS 2025 population)</div>'+raceHTML(s).replace('<div class="rb">','<div class="rb rb8">')+'</section>';
  h+=intlHighlights(fp);
  P.innerHTML=h;
  $('closeP').onclick=resetView;
