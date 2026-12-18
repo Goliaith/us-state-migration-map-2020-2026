@@ -1,2 +1,0 @@
-A &quot; B
-P &lt; &gt; &amp; &apos; Q
